@@ -34,8 +34,8 @@ This is a file that connects the goalkeeper_auto_x.v and keeper_dive_v10b.v file
 
 ### collision_detection.v
 
-
+The code in this file is meant to determine if you made a goal or if it was a save after shooting the ball. This was done by calculating the difference between the horizontal positions of the ball and the goalkeeper. The ball must be within 8 pixels of the goalkeeper's standing position to be considered a save, or if the goalkeeper is diving then the ball must be within 12 pixels. If the ball is in the net and outside of this distance, then it is a goal. These results get sent to the scorer_counter.v and game_fsm.v files to update the scoreboard and the game's state.
 
 ### scorer_counter.v
 
-
+This is the code that tracks the shots and goals made from both teams. There are two separate counters for both team's goals and penalties attempted. Once a shot is made, whichever team was the kicker gets an increase in their number of attempts. That team's scoreboard also gets updated depending on whether they made a goal or not. To do that, we made 5-bit registers to store the results of each teams' penalties to display which shot made was a goal or a save correctly. The code also uses the least significant bit of the total shot counter to alternate between team each round.
