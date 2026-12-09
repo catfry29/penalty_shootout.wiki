@@ -1,6 +1,6 @@
 # Design
 
-We designed a game based on a penalty shootout soccer game utilizing VGA display graphics and an FPGA board, as well as creating code in Verilog on Quartus. There are two teams, red and blue, and five rounds for each team to play. Whichever team gets the most scores after every round is the winning team. There is a kicker and a goalkeeper, the goalkeeper consistently moves back and forth along the goal and will dive for the ball when you shoot. You determine when and where to shoot the ball in order to try and gain points. Utilizing the switches on the FPGA board (SW[1] and SW[0] to be specific), you can change the ball's direction to shoot towards the left, center, or right side of the net. By pressing KEY[1], you shoot the ball. If you hold KEY[1], your power level will increase, which means when you release KEY[1] and shoot the ball it'll change the speed it is shot depending on how much power you have. When the game is over, you can press KEY[0] to restart the game to the start screen, and KEY[3] to start playing the game again.
+Our goal was to design a game based on a penalty shootout soccer game utilizing VGA display graphics and an FPGA board, as well as creating the code for it in Verilog on Quartus. There are two teams, red and blue, and five rounds for each team to play. Whichever team gets the most scores after every round is the winning team. There is a kicker and a goalkeeper, the goalkeeper consistently moves back and forth along the goal and will dive for the ball when you shoot. You determine when and where to shoot the ball in order to try and gain points. Utilizing the switches on the FPGA board (SW[1] and SW[0] to be specific), you can change the ball's direction to shoot towards the left, center, or right side of the net. By pressing KEY[1], you shoot the ball. If you hold KEY[1], your power level will increase, which means when you release KEY[1] and shoot the ball it'll change the speed it is shot depending on how much power you have. When the game is over, you can press KEY[0] to restart the game to the start screen, and KEY[3] to start playing the game again.
 
 # Code
 
@@ -39,3 +39,15 @@ The code in this file is meant to determine if you made a goal or if it was a sa
 ### scorer_counter.v
 
 This is the code that tracks the shots and goals made from both teams. There are two separate counters for both team's goals and penalties attempted. Once a shot is made, whichever team was the kicker gets an increase in their number of attempts. That team's scoreboard also gets updated depending on whether they made a goal or not. To do that, we made 5-bit registers to store the results of each teams' penalties to display which shot made was a goal or a save correctly. The code also uses the least significant bit of the total shot counter to alternate between team each round.
+
+# Improvements or Changes
+
+In a few of the files of code, you may see that there was code to determine and account for if the player shot the ball and missed. However, if you take a look at the video demonstration, you'll see that it is impossible to miss. You pick the direction and shoot the ball, and you either score a point or the goalkeeper saves it. We didn't quite have time to change or remove this code as we started working somewhat later in the semester. It may have been interesting to change the game's aiming mechanics in a way that you had to be sure you were actually aiming in the direction of the net. This would definitely add a bit more of a challenge to the game, however we still think our game has a challenge to it with the increasing difficulties and still having to time your shot based on the goalkeeper's movement.
+
+# Video Demonstration
+
+
+
+# Conclusion
+
+Overall, this was a successful project that turned out nicely for us. This repository contains the code we made for our game and explains each file to provide a better understanding of it all. We also provide a video demonstration to show visually how it all works as well as what the game looks like. There is also the mention of unused code in this project and how we could've used or removed it if we'd had a bit more time and started earlier on the project.
