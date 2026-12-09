@@ -10,27 +10,27 @@ This is the top module of our project, it calls and connects all the other files
 
 ### game_fsm.v
 
-
+The game progresses through a FSM, which is what the code in this file is. There were six states, READY, AIMING, SHOOTING, RESULT, NEXT_ROUND, and GAME_OVER. It remains in the READY state until KEY[3] is pressed, triggering the game to start and moving onto the next state, AIMING. The AIMING state is when the player can flip the switches to change the direction of the ball, and then once you shoot the ball (by pressing KEY[1] it moves onto the SHOOTING state. This state waits for the results as you shoot the ball, then moves onto the RESULT state to determine those results. Then, it goes to NEXT_ROUND. This state moves onto the next team's turn or it ends the game, the GAME_OVER state, if every round has been played. There is also code here that changes the difficulty based on which round you're in for each team, the first two being easy, the next two are medium, and the final round is hard.
 
 ### shoot_control.v
 
-
+This file contains the code that allows you to determine the direction you want to shoot the ball and the power meter, taking the inputs from SW[1:0] and KEY[1] on the FPGA board. When SW[1:0] is 00 (neither switch is flipped up), then the direction goes to the left. If SW[1:0] is 01 (switch 0 is flipped up, switch 1 flipped down), the direction goes to the center. Finally, if SW[1:0] is 10 (switch 1 is flipped up, switch 0 is flipped down), the direction goes right. Using a counter, the power of the ball is determined based on how long you hold down KEY[1] before shooting the ball. The clock cycles every 25 million cycles, which is equivalent to half of a second, so every half-second you hold down KEY[1] the power meter increases by 1 until it reaches the max power.
 
 ### ball_movement.v
 
-
+This file takes the outputs of direction and power level determined from the shoot_control.v file to determine how fast and where to move the ball on the VGA display. We used another counter here to decide how many clock cycles should occur based on what the power level was and before the ball's position changes. Since there's four levels of power, there are four different speeds. The faster the speed, the fewer clock cycles occur. The sideways and forward coordinates of the ball also start to increase if the ball shoots left or right until it hits the position of the net. Only the forward coordinates change if the ball shoots to the center. Once the ball reaches the net, it sends a signal to the collision_detection.v file to determine if a point was earned or not.
 
 ### goalkeeper_auto_x.v
 
-
+This file contains the code that controls how the goalkeeper moves along the screen. There is a left and right boundary and a position set for the goalkeeper's sprite to start at when you start the game. The goalkeeper is initially at the center of the net and then moves back and forth between the two boundaries we made, changing direction from left to right and vice versa every time it hits the boundaries. The speed of the goalkeeper also gets changed here depending on what difficulty the game is at, once again using clock cycles that change with the difficulty. This movement does get paused when the diving animation of the goalkeeper is triggered.
 
 ### keeper_dive_v10b.v
 
-
+The code in this file is what allows the goalkeeper to dive for the ball depending on it's directions. Once the player shoots the ball and it reaches a certain position on the field, the code compares the position of the ball to the horizontal position of the goalkeeper. Depending on where the ball is, either right or left of the goalkeeper, it'll dive towards the direction of the ball. A counter is also used here to increase the distance the goalkeeper dives. Signals are also sent to the VGA graphic files to replace the goalkeeper's sprite with the diving animation.
 
 ### goalkeeper_movement.v
 
-
+This is a file that connects the goalkeeper_auto_x.v and keeper_dive_v10b.v files together. Our ball and goalkeeper use different coordinate systems in the game, so this file is meant to convert the ball's position into the coordinates the goalkeeper uses, so then the goalkeeper's animation can change properly based on where the ball is. It also creates limits on the goalkeeper's position so it doesn't dive out of it's boundaries, the goalposts.
 
 ### collision_detection.v
 
