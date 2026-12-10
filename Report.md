@@ -51,3 +51,9 @@ https://youtu.be/kwh75boU5cc?si=gPZN1wRx0xnfByqs
 # Conclusion
 
 Overall, this was a successful project that turned out nicely for us. This repository contains the code we made for our game and explains each file to provide a better understanding of it all. We also provide a video demonstration to show visually how it all works as well as what the game looks like. There is also the mention of unused code in this project and how we could've used or removed it if we'd had a bit more time and started earlier on the project.
+
+# Citations
+
+We used chatGPT to help create the code for our game - 
+
+This file is code Dr. Jamieson, our instructor, provided for us to use for the VGA display. We took his code and changed it to create the game we have now. 
