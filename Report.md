@@ -54,6 +54,4 @@ Overall, this was a successful project that turned out nicely for us. This repos
 
 # Citations
 
-We used chatGPT to help create the code for our game - 
-
-This file is code Dr. Jamieson, our instructor, provided for us to use for the VGA display. We took his code and changed it to create the game we have now. 
+We used chatGPT to help create the code for our game - https://chatgpt.com/share/6b1a06f9-5ef4-83ea-b83d-0b77f805ca14
