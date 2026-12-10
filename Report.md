@@ -40,6 +40,22 @@ The code in this file is meant to determine if you made a goal or if it was a sa
 
 This is the code that tracks the shots and goals made from both teams. There are two separate counters for both team's goals and penalties attempted. Once a shot is made, whichever team was the kicker gets an increase in their number of attempts. That team's scoreboard also gets updated depending on whether they made a goal or not. To do that, we made 5-bit registers to store the results of each teams' penalties to display which shot made was a goal or a save correctly. The code also uses the least significant bit of the total shot counter to alternate between team each round.
 
+### vga_driver_to_frame_buf.v
+
+All of our VGA code files were provided by our instructor, Dr. Jamieson. We took the files of code he gave us and changed them around to create the background of our game. This code file in particular makes the background, including the field, stadium, net, and field lines. We used 24-bit hexadecimal values to represent 8 bits of red, green, and blue. This background was then written into the framebuffer's memory and sends information to the vga_frame_driver.v file to display everything on the monitor's VGA display
+
+### vga_frame_driver.v
+
+The moving, interactive graphics in our game are created through this file. The soccer ball, goalkeeper, kicker, scoreboard, power meter, and the start menu are all implemented here. The colors of the kicker and goalkeeper switch depending on the value of the current team variable. The diving and kicking animations are also created here.
+
+### vga_frame.v
+
+The memory used to store the pixel colors for the background of our game is provided here. It used the FPGA's internal memory to do this, storing a 24-bit value that represents the red, green, and blue pixels. The game's virtual resolutions is 160 x 120, so 19,200 pixels in total are required to store the background. Each pixel corresponds to 4 x 4 groups of pixels on the VGA display. The memory receives an address that determines which pixel is beings accessed, and a write-enable signal that determines whether a new color needs to be written into the memory or not.
+
+### vga_driver.v
+
+The signals required to display the game on the monitor VGA display are generated here. The FPGA's 50 MHz clock gets divided by 2 to become a 25 MHz clock instead for the pixels on the VGA display. The resolution displayed is 640 x 480 pixels, and the file uses horizontal and vertical counters to track the current pixel being displayed. Once the counter for the horizontal row reaches the end, it resets back to the start and increases the vertical counter so it moves onto the next row. There are also horizontal and vertical syncing signals so the monito knows when to display a new row or frame. The other VGA graphics files use these coordinates to determine the correct colors that need to be displayed on the screen at each location, allowing the game to be displayed at about 60 fps.
+
 # Improvements or Changes
 
 In a few of the files of code, you may see that there was code to determine and account for if the player shot the ball and missed. However, if you take a look at the video demonstration, you'll see that it is impossible to miss. You pick the direction and shoot the ball, and you either score a point or the goalkeeper saves it. We didn't quite have time to change or remove this code as we started working somewhat later in the semester. It may have been interesting to change the game's aiming mechanics in a way that you had to be sure you were actually aiming in the direction of the net. This would definitely add a bit more of a challenge to the game, however we still think our game has a challenge to it with the increasing difficulties and still having to time your shot based on the goalkeeper's movement.
